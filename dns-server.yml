@@ -19,7 +19,7 @@ services:
     restart: unless-stopped
     environment:
       TZ: 'America/Sao_Paulo'
-      WEBPASSWORD: 'admin'
+      WEBPASSWORD: ${PIHOLE_WEBPASSWORD}
     ports:
       - '53:53/tcp'
       - '53:53/udp'
@@ -37,7 +37,7 @@ services:
     restart: unless-stopped
     network_mode: "host"
     environment:
-      - TS_AUTHKEY=tskey-auth-kzZUFSTN3g11CNTRL-u2zdun7cMe962H4KVJTxd9VqD5TtMPirD
+      - TS_AUTHKEY=${TS_AUTHKEY}
       - TS_EXTRA_ARGS=--advertise-tags=tag:docker
     volumes:
       - /var/lib/tailscale:/var/lib/tailscale

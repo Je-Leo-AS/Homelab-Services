@@ -6,9 +6,9 @@ services:
     image: postgres:16-alpine
     container_name: postgres
     environment:
-      POSTGRES_USER: default
-      POSTGRES_PASSWORD: default
-      POSTGRES_DB: default
+      POSTGRES_USER: ${POSTGRES_USER:-default}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-default}
     volumes:
       - pgdata:/var/lib/postgresql/data
     ports:
@@ -30,15 +30,15 @@ services:
       PAPERLESS_DBHOST: postgres
       PAPERLESS_DBPORT: 5432
       PAPERLESS_DBNAME: paperless_db        # será criado automaticamente
-      PAPERLESS_DBUSER: default
-      PAPERLESS_DBPASS: default
+      PAPERLESS_DBUSER: ${PAPERLESS_DBUSER:-default}
+      PAPERLESS_DBPASS: ${PAPERLESS_DBPASS}
       PAPERLESS_DBSSLMODE: prefer           # opcional, mas recomendado
 
       # Redis (obrigatório para tasks)
       PAPERLESS_REDIS: redis://redis:6379
 
       # Configurações básicas (mude depois no admin)
-      PAPERLESS_SECRET_KEY: 
+      PAPERLESS_SECRET_KEY: ${PAPERLESS_SECRET_KEY}
       PAPERLESS_URL: https://paperless.homelab
       PAPERLESS_TIME_ZONE: America/Sao_Paulo
     ports:
@@ -66,11 +66,11 @@ services:
         condition: service_healthy
     environment:
       POSTGRES_HOST: postgres
-      POSTGRES_DB: default
-      POSTGRES_USER: default
-      POSTGRES_PASSWORD: default
+      POSTGRES_DB: ${POSTGRES_DB:-default}
+      POSTGRES_USER: ${POSTGRES_USER:-default}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       NEXTCLOUD_ADMIN_USER: leo
-      NEXTCLOUD_ADMIN_PASSWORD: 3eG3jKh3&vh&
+      NEXTCLOUD_ADMIN_PASSWORD: ${NEXTCLOUD_ADMIN_PASSWORD}
       NEXTCLOUD_TRUSTED_DOMAINS: nextcloud.homelab localhost 10.1.10.1
     ports:
       - "8080:80"
@@ -90,9 +90,9 @@ services:
         condition: service_started
     environment:
       DB_HOST: postgres
-      DB_USERNAME: default
-      DB_PASSWORD: default
-      DB_DATABASE_NAME: immich
+      DB_USERNAME: ${DB_USERNAME:-default}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_DATABASE_NAME: ${DB_DATABASE_NAME:-immich}
       REDIS_HOSTNAME: redis
     volumes:
       - immich-model-cache:/usr/src/app/.cache

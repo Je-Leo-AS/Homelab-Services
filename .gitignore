@@ -1,0 +1,10 @@
+#.gitignore for this repo
+.env
+/.env
+/.env.local
+/.env.*
+.vscode/
+data/
+letsencrypt/
+pihole/etc-pihole/
+pihole/etc-dnsmasq.d/
