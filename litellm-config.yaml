@@ -1,0 +1,25 @@
+model_list:
+  - model_name: gemini/gemini-2.5-flash
+    litellm_params:
+      model: gemini/gemini-2.5-flash
+      api_key: ${GEMINI_API_KEY}
+      custom_llm_provider: gemini
+      use_in_pass_through: false
+      use_litellm_proxy: false
+      merge_reasoning_content_in_choices: false
+    model_info:
+      db_model: true
+  - model_name: groq/llama-3.3-70b-versatile
+    litellm_params:
+      model: groq/llama-3.3-70b-versatile
+      api_key: ${GROQ_API_KEY}
+      custom_llm_provider: groq
+      use_in_pass_through: false
+      use_litellm_proxy: false
+      merge_reasoning_content_in_choices: false
+    model_info:
+      db_model: true
+general_settings:
+  host: 0.0.0.0
+  port: 4000
+  master_key: ${LITELLM_MASTER_KEY}

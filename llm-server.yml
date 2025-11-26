@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  litellm:
+    image: ghcr.io/berriai/litellm:main-latest
+    container_name: litellm
+    env_file:
+      - .env
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./litellm-config.yaml:/app/config.yaml
+      - ./.env:/app/.env
+    environment:
+      DATABASE_URL: postgresql://default:default@10.1.10.2:5432/litellm_db
+      STORE_MODEL_IN_DB: "true"
+    command: ["--config", "/app/config.yaml", "--port", "4000", "--detailed_debug"]
+
+  openwebui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: open-webui
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - open-webui-data:/app/backend/data
+    environment:
+      - ENABLE_LITELLM="true"
+      - LITELLM_PROXY_HOST=litellm
+      - LITELLM_PROXY_PORT=4000 
+      - ENABLE_RAG_WEB_SEARCH=True
+      - RAG_WEB_SEARCH_ENGINE=searxng
+      - RAG_WEB_SEARCHRESULT_COUNT=3
+      - RAG_WEB_SEARCH_CONCURRENT_REQUESTS=10
+      - SEARXNG_QUERY_URL=http://searxng:8080/search?q=<query>_
+    depends_on:
+      - litellm
+      - searxng
+
+  searxng:
+    container_name: searxng
+    image: searxng/searxng:latest
+    platform: linux/amd64
+    ports:
+      - "8888:8080"
+    volumes:
+      - ./searxng:/etc/searxng:rw
+    environment:
+      - SEARXNG_BASE_URL=http://host.docker.internal:8888/
+    restart: unless-stopped
+
+volumes:
+  open-webui-data:
+  searxng:
