@@ -12,7 +12,7 @@ model_list:
   - model_name: groq/llama-3.3-70b-versatile
     litellm_params:
       model: groq/llama-3.3-70b-versatile
-      api_key: ${GROQ_API_KEY}
+      api_key: "{{GROQ_API_KEY}}"
       custom_llm_provider: groq
       use_in_pass_through: false
       use_litellm_proxy: false
